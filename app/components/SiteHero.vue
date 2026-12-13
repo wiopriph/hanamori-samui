@@ -28,7 +28,8 @@ useHead({
       <div class="eyebrow">{{ t('hero.eyebrow') }}</div>
       <h1>HANAMORI</h1>
       <div class="tagline">{{ site.tagline }}</div>
-      <p>{{ t('hero.lead') }} {{ t('hero.hours') }}</p>
+      <p>{{ t('hero.lead') }}</p>
+      <p>{{ t('hero.hours') }}</p>
       <div class="actions">
         <a href="#menu" class="btn btn--primary">{{ t('cta.menu') }}</a>
         <a :href="site.whatsapp" class="btn" target="_blank" rel="noopener">{{ t('cta.book') }}</a>
@@ -116,8 +117,8 @@ p { max-width: 520px; font-size: 18px; color: #d8cbb0; }
     },
     "hero": {
       "eyebrow": "Самуи · Японская кухня и саке-бар",
-      "lead": "Тёмное дерево, тёплый свет и стойка, за которой повара готовят прямо перед вами.",
-      "hours": "Открыто каждый день, 12:00 – 23:00."
+      "lead": "Тёмное дерево, мягкий свет и открытая кухня, где каждое блюдо готовится прямо перед вами.",
+      "hours": "Ждём вас ежедневно с 12:00 до 23:00."
     },
     "cta": {
       "menu": "Смотреть меню",

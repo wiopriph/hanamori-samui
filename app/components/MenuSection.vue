@@ -164,7 +164,7 @@ li { display: flex; align-items: baseline; gap: 12px; padding: 16px 0; border-bo
   "ru": {
     "menu": {
       "eyebrow": "Меню",
-      "title": "С нашей кухни"
+      "title": "Наша кухня"
     },
     "signature": {
       "sashimi": "Сашими на льду",
