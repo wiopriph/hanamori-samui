@@ -18,6 +18,7 @@ One-page site for **Hanamori — House of Japanese Flavors**, a Japanese restaur
 | UI strings | `<i18n lang="json">` block at the bottom of each component/page (en, th, ru), read with `const { t } = useI18n({ useScope: 'local' })`. No global locale files; a string shared by two components is duplicated in both. |
 | Design tokens and shared classes (`.btn`, `.glow`, `.eyebrow`, `.title`) | `app/assets/css/main.css` |
 | Sections | `app/components/*Section.vue`, `SiteHero.vue`, `SiteFooter.vue` |
+| 404 / error page | `app/error.vue` — language is taken from the URL prefix; served through the generated `404.html` (rendered client-side) |
 | Photos (WebP, max 1600px, plus a `-640.webp` phone variant of each) | `public/images/`, registered in `app/data/images.ts`; always render through `photo(name)` + `sizes` |
 
 Menu item **names stay in English/romaji in every locale** (Sake Maki, Ebi Tempura); only descriptions, category titles and notes are translated.
