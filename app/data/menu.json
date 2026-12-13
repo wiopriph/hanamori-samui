@@ -1,0 +1,306 @@
+{
+  "currency": "THB",
+  "categories": [
+    {
+      "id": "sets",
+      "title": {
+        "en": "Sushi sets",
+        "th": "ชุดซูชิ",
+        "ru": "Суши-сеты"
+      },
+      "note": null,
+      "items": [
+        {
+          "name": "Maki Set",
+          "desc": {
+            "en": "Sake, tekka, kappa and tamago maki · 4 pcs each",
+            "th": "มากิแซลมอน ทูน่า แตงกวา และไข่หวาน · อย่างละ 4 ชิ้น",
+            "ru": "Маки с лососем, тунцом, огурцом и омлетом · по 4 шт."
+          },
+          "price": 290
+        },
+        {
+          "name": "Nigiri Set",
+          "desc": {
+            "en": "Maguro, sake, kanikama, ebi, tamago, harasu, unagi",
+            "th": "ทูน่า แซลมอน ปูอัด กุ้ง ไข่หวาน ท้องแซลมอน ปลาไหล",
+            "ru": "Тунец, лосось, краб, креветка, омлет, брюшко лосося, угорь"
+          },
+          "price": 440
+        },
+        {
+          "name": "Vegan Set",
+          "desc": {
+            "en": "Kappa maki 8 pcs · inari 2 pcs",
+            "th": "คัปปะมากิ 8 ชิ้น · อินาริ 2 ชิ้น",
+            "ru": "Каппа маки 8 шт. · инари 2 шт."
+          },
+          "price": 220
+        },
+        {
+          "name": "Salmon Set",
+          "desc": {
+            "en": "Sake nigiri 2 pcs · sake maki 8 pcs · sake I.O 8 pcs",
+            "th": "นิกิริแซลมอน 2 ชิ้น · มากิแซลมอน 8 ชิ้น · โรลแซลมอน 8 ชิ้น",
+            "ru": "Нигири с лососем 2 шт. · маки 8 шт. · ролл inside-out 8 шт."
+          },
+          "price": 470
+        },
+        {
+          "name": "Samui Set",
+          "desc": {
+            "en": "Sake maki 8 pcs · California I.O 4 pcs · maguro, sake and ebi nigiri",
+            "th": "มากิแซลมอน 8 ชิ้น · แคลิฟอร์เนียโรล 4 ชิ้น · นิกิริทูน่า แซลมอน และกุ้ง",
+            "ru": "Маки с лососем 8 шт. · «Калифорния» 4 шт. · нигири с тунцом, лососем и креветкой"
+          },
+          "price": 450
+        },
+        {
+          "name": "Samui Set for 2",
+          "desc": {
+            "en": "Maki, inside-out and fried rolls, five nigiri, kaiso salad",
+            "th": "มากิ โรล โรลทอด นิกิริ 5 ชนิด และสลัดสาหร่าย",
+            "ru": "Маки, роллы inside-out и жареный ролл, пять нигири, салат кайсо"
+          },
+          "price": 1200
+        }
+      ]
+    },
+    {
+      "id": "insideout",
+      "title": {
+        "en": "Inside out",
+        "th": "อินไซด์เอาต์โรล",
+        "ru": "Роллы inside-out"
+      },
+      "note": {
+        "en": "8 pcs",
+        "th": "8 ชิ้น",
+        "ru": "8 шт."
+      },
+      "items": [
+        {
+          "name": "California I.O",
+          "desc": {
+            "en": "Crab with cucumber, tobiko",
+            "th": "ปู แตงกวา ไข่ปลาโทบิโกะ",
+            "ru": "Краб, огурец, тобико"
+          },
+          "price": 195
+        },
+        {
+          "name": "Ebi I.O",
+          "desc": {
+            "en": "Cooked shrimp with cucumber, tobiko",
+            "th": "กุ้งต้ม แตงกวา ไข่ปลาโทบิโกะ",
+            "ru": "Креветка, огурец, тобико"
+          },
+          "price": 220
+        },
+        {
+          "name": "Sake I.O",
+          "desc": {
+            "en": "Salmon with cucumber, tobiko",
+            "th": "แซลมอน แตงกวา ไข่ปลาโทบิโกะ",
+            "ru": "Лосось, огурец, тобико"
+          },
+          "price": 250
+        },
+        {
+          "name": "Maguro I.O",
+          "desc": {
+            "en": "Tuna with cucumber, tobiko",
+            "th": "ทูน่า แตงกวา ไข่ปลาโทบิโกะ",
+            "ru": "Тунец, огурец, тобико"
+          },
+          "price": 295
+        },
+        {
+          "name": "Vegan I.O",
+          "desc": {
+            "en": "Cucumber, sweet bean curd, sesame",
+            "th": "แตงกวา เต้าหู้หวาน งา",
+            "ru": "Огурец, сладкий тофу, кунжут"
+          },
+          "price": 180
+        },
+        {
+          "name": "Unagi I.O",
+          "desc": {
+            "en": "Japanese eel with cucumber, sesame",
+            "th": "ปลาไหลญี่ปุ่น แตงกวา งา",
+            "ru": "Японский угорь, огурец, кунжут"
+          },
+          "price": 285
+        }
+      ]
+    },
+    {
+      "id": "fusion",
+      "title": {
+        "en": "Fusion sushi",
+        "th": "ฟิวชั่นซูชิ",
+        "ru": "Фьюжн-роллы"
+      },
+      "note": {
+        "en": "5 pcs",
+        "th": "5 ชิ้น",
+        "ru": "5 шт."
+      },
+      "items": [
+        {
+          "name": "Salmon Fried Roll",
+          "desc": {
+            "en": "Salmon, tobiko",
+            "th": "แซลมอน ไข่ปลาโทบิโกะ",
+            "ru": "Лосось, тобико"
+          },
+          "price": 275
+        },
+        {
+          "name": "California Fried Roll",
+          "desc": {
+            "en": "Crab, tobiko",
+            "th": "ปู ไข่ปลาโทบิโกะ",
+            "ru": "Краб, тобико"
+          },
+          "price": 235
+        },
+        {
+          "name": "Rengo Fried Roll",
+          "desc": {
+            "en": "Salmon, crab, Japanese eel, tobiko",
+            "th": "แซลมอน ปู ปลาไหลญี่ปุ่น ไข่ปลาโทบิโกะ",
+            "ru": "Лосось, краб, японский угорь, тобико"
+          },
+          "price": 295
+        },
+        {
+          "name": "Ebi Fried Roll",
+          "desc": {
+            "en": "Cooked shrimp, tobiko",
+            "th": "กุ้งต้ม ไข่ปลาโทบิโกะ",
+            "ru": "Креветка, тобико"
+          },
+          "price": 270
+        },
+        {
+          "name": "Tamago Fried Roll",
+          "desc": {
+            "en": "Egg, cucumber",
+            "th": "ไข่หวาน แตงกวา",
+            "ru": "Омлет, огурец"
+          },
+          "price": 245
+        },
+        {
+          "name": "Vegan Fried Roll",
+          "desc": {
+            "en": "Sweet bean curd, cucumber",
+            "th": "เต้าหู้หวาน แตงกวา",
+            "ru": "Сладкий тофу, огурец"
+          },
+          "price": 245
+        }
+      ]
+    },
+    {
+      "id": "mains",
+      "title": {
+        "en": "Main dish",
+        "th": "จานหลัก",
+        "ru": "Горячие сеты"
+      },
+      "note": {
+        "en": "with miso soup, salad, rice, kimchi",
+        "th": "เสิร์ฟพร้อมซุปมิโสะ สลัด ข้าว และกิมจิ",
+        "ru": "с мисо-супом, салатом, рисом и кимчи"
+      },
+      "items": [
+        {
+          "name": "Buta Spicy Set",
+          "desc": {
+            "en": "Pork and onion with spicy sauce",
+            "th": "หมูผัดหอมใหญ่ซอสเผ็ด",
+            "ru": "Свинина с луком в остром соусе"
+          },
+          "price": 430
+        },
+        {
+          "name": "Gyu Set",
+          "desc": {
+            "en": "Beef with onion",
+            "th": "เนื้อผัดหอมใหญ่",
+            "ru": "Говядина с луком"
+          },
+          "price": 430
+        },
+        {
+          "name": "Tori Teriyaki Set",
+          "desc": {
+            "en": "Grilled chicken, teriyaki sauce",
+            "th": "ไก่ย่างซอสเทริยากิ",
+            "ru": "Курица на гриле в соусе терияки"
+          },
+          "price": 430
+        },
+        {
+          "name": "Ebi Tempura Set",
+          "desc": {
+            "en": "Fried prawn",
+            "th": "กุ้งทอด",
+            "ru": "Жареные креветки"
+          },
+          "price": 390
+        }
+      ]
+    },
+    {
+      "id": "starters",
+      "title": {
+        "en": "Starters & salads",
+        "th": "ของทานเล่นและสลัด",
+        "ru": "Закуски и салаты"
+      },
+      "note": null,
+      "items": [
+        {
+          "name": "Ebi Tempura",
+          "desc": {
+            "en": "Fried prawns",
+            "th": "กุ้งทอด",
+            "ru": "Жареные креветки"
+          },
+          "price": 180
+        },
+        {
+          "name": "Tuna Salad",
+          "desc": {
+            "en": "Fresh tuna on mixed greens",
+            "th": "ทูน่าสดบนผักสลัด",
+            "ru": "Свежий тунец на миксе салата"
+          },
+          "price": 290
+        },
+        {
+          "name": "Salmon Salad",
+          "desc": {
+            "en": "Fresh salmon on mixed greens",
+            "th": "แซลมอนสดบนผักสลัด",
+            "ru": "Свежий лосось на миксе салата"
+          },
+          "price": 260
+        },
+        {
+          "name": "Salmon Grill",
+          "desc": {
+            "en": "Grilled salmon fillet",
+            "th": "แซลมอนย่าง",
+            "ru": "Филе лосося на гриле"
+          },
+          "price": 230
+        }
+      ]
+    }
+  ]
+}
