@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers, static assets only (no Worker script).
+  // Build: npm run generate   Deploy: npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hanamori-samui",
+  "compatibility_date": "2026-12-13",
+  "assets": {
+    "directory": "./.output/public",
+    "not_found_handling": "404-page"
+  }
+}

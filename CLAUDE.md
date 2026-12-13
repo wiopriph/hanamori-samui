@@ -7,7 +7,7 @@ One-page site for **Hanamori — House of Japanese Flavors**, a Japanese restaur
 - Nuxt 4 (`app/` directory), static generation (`npm run generate` → `.output/public`).
 - `@nuxtjs/i18n`, strategy `prefix_except_default`: `/` = EN, `/th`, `/ru`. No browser-language redirect.
 - Plain scoped CSS + tokens in `app/assets/css/main.css`. No UI kit, no Tailwind — keep it that way unless asked.
-- Hosting: Cloudflare Pages, domain `https://hanamorisamui.com` (set once in `app/data/site.ts` → `site.url`; `nuxt.config.ts` reads it for `i18n.baseUrl`). Build `npm run generate`, output `dist`. Pages are emitted as `/ru.html`, `/th.html` (`autoSubfolderIndex: false`) so URLs have no trailing slash.
+- Hosting: Cloudflare Workers static assets (`wrangler.jsonc`, deploy `npx wrangler deploy`), domain `https://hanamorisamui.com` (set once in `app/data/site.ts` → `site.url`; `nuxt.config.ts` reads it for `i18n.baseUrl`). Build `npm run generate`, output `.output/public`. Pages are emitted as `/ru.html`, `/th.html` (`autoSubfolderIndex: false`) so URLs have no trailing slash.
 
 ## Where things live
 
