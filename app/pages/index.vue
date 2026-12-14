@@ -17,7 +17,7 @@ useSeoMeta({
   title: () => t('seo.title'),
   description: () => t('seo.description'),
   robots: 'index, follow, max-image-preview:large',
-  ogType: 'restaurant.restaurant',
+  ogType: 'website',
   ogSiteName: site.name,
   ogTitle: () => t('seo.title'),
   ogDescription: () => t('seo.description'),
