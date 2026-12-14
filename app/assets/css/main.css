@@ -19,9 +19,21 @@
   --pad: 6vw;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-[id] { scroll-margin-top: 16px; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+[id] {
+  scroll-margin-top: 16px;
+}
+
 body {
   margin: 0;
   background: var(--ground);
@@ -33,40 +45,134 @@ body {
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
 }
-img { display: block; max-width: 100%; }
-a { color: var(--gold); text-decoration: none; }
-a:hover { color: var(--amber-bright); }
-:focus-visible { outline: 2px solid var(--amber-bright); outline-offset: 3px; }
-h1, h2, h3, p { margin: 0; }
 
-.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--pad); }
-.section { padding-block: 120px; }
-.eyebrow { font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--teal); }
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--amber-bright);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber-bright);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-inline: var(--pad);
+}
+
+.section {
+  padding-block: 120px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
 .title {
-  font-family: var(--serif); font-weight: 500; line-height: 1.1; color: var(--gold-bright);
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--gold-bright);
   font-size: clamp(36px, 4vw, 56px);
 }
-.heading { display: flex; flex-direction: column; gap: 16px; }
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
-  padding: 14px 32px; border: 1px solid var(--gold); text-align: center;
-  font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 14px 32px;
+  border: 1px solid var(--gold);
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
-.btn--primary { background: var(--amber); border-color: var(--amber); color: var(--ground); }
-.btn--primary:hover { background: var(--amber-bright); border-color: var(--amber-bright); color: var(--ground); }
-.btn--quiet { border-color: #6b5540; }
+
+.btn--primary {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--ground);
+}
+
+.btn--primary:hover {
+  background: var(--amber-bright);
+  border-color: var(--amber-bright);
+  color: var(--ground);
+}
+
+.btn--quiet {
+  border-color: #6b5540;
+}
 
 /* Signature motifs */
-.glow { height: 3px; background: var(--amber); box-shadow: 0 0 32px 9px rgba(224, 160, 80, 0.48); }
+.glow {
+  height: 3px;
+  background: var(--amber);
+  box-shadow: 0 0 32px 9px rgba(224, 160, 80, 0.48);
+}
 
 /* Phone layout. 760px is the single mobile breakpoint used across components. */
 @media (max-width: 760px) {
-  :root { --pad: 20px; }
-  .section { padding-block: 64px; }
-  .eyebrow { font-size: 12px; letter-spacing: 0.24em; }
-  .title { font-size: 34px; }
-  .btn { padding: 14px 20px; font-size: 13px; }
-  .actions { display: grid !important; grid-template-columns: 1fr; gap: 12px !important; }
+  :root {
+    --pad: 20px;
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .btn {
+    padding: 14px 20px;
+    font-size: 13px;
+  }
+
+  .actions {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 12px !important;
+  }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

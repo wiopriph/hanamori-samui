@@ -39,10 +39,30 @@ const { t } = useI18n({ useScope: 'local' });
 </template>
 
 <style scoped>
-.footer { padding: 40px var(--pad); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
-.logo { font-family: var(--serif); font-size: 22px; letter-spacing: 0.14em; color: var(--gold); }
+.footer {
+  padding: 40px var(--pad);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
 
 @media (max-width: 760px) {
-  .footer { flex-direction: column; align-items: flex-start; gap: 8px; padding-block: 32px calc(32px + 72px + env(safe-area-inset-bottom)); }
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-block: 32px calc(32px + 72px + env(safe-area-inset-bottom));
+  }
 }
 </style>

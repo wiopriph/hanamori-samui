@@ -151,25 +151,96 @@ const petal = 'M0,0 C-30,-28 -64,-70 -54,-110 C-49,-130 -37,-146 -23,-153 L0,-12
 
 <style scoped>
 .page {
-  min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
-  padding: 96px var(--pad) 64px; text-align: center;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 96px var(--pad) 64px;
+  text-align: center;
 }
-.logo { position: absolute; top: 28px; left: 0; right: 0; font-family: var(--serif); font-size: 24px; letter-spacing: 0.14em; }
-.flower { width: min(46vw, 210px); height: auto; overflow: visible; }
-.fallen { animation: settle 1.1s ease-out both; }
-.code { font-size: 13px; letter-spacing: 0.4em; padding-left: 0.4em; color: var(--teal); }
-h1 { max-width: 16ch; font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 5vw, 56px); line-height: 1.1; color: var(--gold-bright); }
-.lead { max-width: 440px; font-size: 17px; }
-.glow { width: min(60vw, 280px); margin-block: 12px; }
-.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+.logo {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  letter-spacing: 0.14em;
+}
+
+.flower {
+  width: min(46vw, 210px);
+  height: auto;
+  overflow: visible;
+}
+
+.fallen {
+  animation: settle 1.1s ease-out both;
+}
+
+.code {
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em;
+  color: var(--teal);
+}
+
+h1 {
+  max-width: 16ch;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.1;
+  color: var(--gold-bright);
+}
+
+.lead {
+  max-width: 440px;
+  font-size: 17px;
+}
+
+.glow {
+  width: min(60vw, 280px);
+  margin-block: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
 
 @keyframes settle {
-  from { opacity: 0; translate: -70px -150px; rotate: -40deg; }
-  to { opacity: 1; translate: 0 0; rotate: 0deg; }
+  from {
+    opacity: 0;
+    translate: -70px -150px;
+    rotate: -40deg;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
 }
+
 @media (max-width: 760px) {
-  .page { gap: 16px; }
-  .actions { width: 100%; }
+  .page {
+    gap: 16px;
+  }
+
+  .actions {
+    width: 100%;
+  }
 }
-@media (prefers-reduced-motion: reduce) { .fallen { animation: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fallen {
+    animation: none;
+  }
+}
 </style>

@@ -70,17 +70,56 @@ const counter = photo('counter');
 </template>
 
 <style scoped>
-.about { display: flex; flex-wrap: wrap; align-items: center; gap: 64px; }
-.text { flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px; }
-.lead { font-size: 18px; }
-.photo { flex: 1 1 380px; }
-.photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 64px;
+}
+
+.text {
+  flex: 1 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lead {
+  font-size: 18px;
+}
+
+.photo {
+  flex: 1 1 380px;
+}
+
+.photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
 
 @media (max-width: 760px) {
-  .about { gap: 32px; }
-  .text { flex-basis: 100%; gap: 16px; }
-  .lead { font-size: 16px; }
-  .photo { flex-basis: 100%; }
-  .photo img { aspect-ratio: 1 / 1; object-position: center 35%; }
+  .about {
+    gap: 32px;
+  }
+
+  .text {
+    flex-basis: 100%;
+    gap: 16px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .photo {
+    flex-basis: 100%;
+  }
+
+  .photo img {
+    aspect-ratio: 1 / 1;
+    object-position: center 35%;
+  }
 }
 </style>

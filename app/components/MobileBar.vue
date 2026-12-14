@@ -103,24 +103,63 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
 </template>
 
 <style scoped>
-.bar { display: none; }
+.bar {
+  display: none;
+}
 
 @media (max-width: 760px) {
   .bar {
-    position: fixed; inset: auto 0 0 0; z-index: 20;
-    display: grid; grid-template-columns: 1fr 1.3fr 1fr;
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
     padding-bottom: env(safe-area-inset-bottom);
-    background: var(--ground); border-top: 1px solid var(--amber);
+    background: var(--ground);
+    border-top: 1px solid var(--amber);
     box-shadow: 0 -8px 28px rgba(224, 160, 80, 0.22);
-    transform: translateY(110%); transition: transform 0.25s ease;
+    transform: translateY(110%);
+    transition: transform 0.25s ease;
   }
-  .bar.shown { transform: none; }
+
+  .bar.shown {
+    transform: none;
+  }
+
   a {
-    display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 8px;
-    font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
-  a.primary { background: var(--amber); color: var(--ground); }
-  svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  a.primary {
+    background: var(--amber);
+    color: var(--ground);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 }
-@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}
 </style>

@@ -6,7 +6,7 @@ One-page site for **Hanamori — House of Japanese Flavors**, a Japanese restaur
 
 - Nuxt 4 (`app/` directory), static generation (`npm run generate` → `.output/public`).
 - `@nuxtjs/i18n`, strategy `prefix_except_default`: `/` = EN, `/th`, `/ru`. No browser-language redirect.
-- Lint: `eslint.config.js` re-exports `@wiopriph/eslint-config` (github:wiopriph/nuxt4-eslint-config). SFC block order is script, i18n, template, style. Run `npm run lint` before committing.
+- Lint: `eslint.config.js` re-exports `@wiopriph/eslint-config` (github:wiopriph/nuxt4-eslint-config). SFC block order is script, i18n, template, style. Styles (`.css` and `<style>` in `.vue`) go through Stylelint (`stylelint.config.js`, `@stylistic/stylelint-config`): 2-space indent, one declaration per line, blank line between rules, single quotes. Run `npm run lint` before committing.
 - Plain scoped CSS + tokens in `app/assets/css/main.css`. No UI kit, no Tailwind — keep it that way unless asked.
 - Hosting: Cloudflare Workers static assets (`wrangler.jsonc`, deploy `npx wrangler deploy`), domain `https://hanamorisamui.com` (set once in `app/data/site.ts` → `site.url`; `nuxt.config.ts` reads it for `i18n.baseUrl`). Build `npm run generate`, output `.output/public`. Pages are emitted as `/ru.html`, `/th.html` (`autoSubfolderIndex: false`) so URLs have no trailing slash.
 
@@ -86,7 +86,8 @@ Design reference (canvas mockup the code was built from): https://claude.ai/arti
 npm install
 npm run dev        # http://localhost:3000
 npm run generate   # static build to .output/public
-npm run lint       # ESLint (@wiopriph/eslint-config); lint:fix to autofix
+npm run lint       # ESLint + Stylelint (lint:js / lint:css separately)
+npm run lint:fix   # autofix both
 ```
 
 Default branch: `master`. Remote: https://github.com/wiopriph/hanamori-samui

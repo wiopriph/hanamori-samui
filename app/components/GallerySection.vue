@@ -91,12 +91,33 @@ const photos: { img: ImageName, key: string }[] = [
 </template>
 
 <style scoped>
-.gallery { display: flex; flex-direction: column; gap: 48px; }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.grid img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
 
 @media (max-width: 760px) {
-  .gallery { gap: 28px; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gallery {
+    gap: 28px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
 }
 </style>

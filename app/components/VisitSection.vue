@@ -161,22 +161,96 @@ const { t } = useI18n({ useScope: 'local' });
 </template>
 
 <style scoped>
-.visit { background: var(--panel); }
-.inner { padding-block: 104px 120px; display: flex; flex-wrap: wrap; gap: 64px; }
-.info { flex: 1 1 360px; display: flex; flex-direction: column; gap: 32px; }
-dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
-dt { margin-bottom: 8px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber-bright); }
-dd { margin: 0; color: var(--gold-bright); }
-dd a { display: inline-flex; align-items: center; min-height: 44px; }
-.social { display: flex; flex-wrap: wrap; gap: 0 16px; }
-.actions { display: flex; flex-wrap: wrap; gap: 16px; }
-.map { flex: 1 1 360px; }
-iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; filter: grayscale(0.4) brightness(0.85) contrast(1.05); }
+.visit {
+  background: var(--panel);
+}
+
+.inner {
+  padding-block: 104px 120px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+}
+
+.info {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+}
+
+dt {
+  margin-bottom: 8px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber-bright);
+}
+
+dd {
+  margin: 0;
+  color: var(--gold-bright);
+}
+
+dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.map {
+  flex: 1 1 360px;
+}
+
+iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  filter: grayscale(0.4) brightness(0.85) contrast(1.05);
+}
+
 @media (max-width: 760px) {
-  .inner { padding-block: 56px 64px; gap: 32px; }
-  .info { flex-basis: 100%; gap: 24px; }
-  dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
-  .map { flex-basis: 100%; }
-  iframe { aspect-ratio: 1 / 1; }
+  .inner {
+    padding-block: 56px 64px;
+    gap: 32px;
+  }
+
+  .info {
+    flex-basis: 100%;
+    gap: 24px;
+  }
+
+  dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .map {
+    flex-basis: 100%;
+  }
+
+  iframe {
+    aspect-ratio: 1 / 1;
+  }
 }
 </style>

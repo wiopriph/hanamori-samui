@@ -19,10 +19,25 @@ const switchLocalePath = useSwitchLocalePath();
 </template>
 
 <style scoped>
-.langs { display: flex; gap: 4px; }
-a {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
-  padding: 0 12px; border: 1px solid var(--line-strong); font-size: 13px; letter-spacing: 0.12em;
+.langs {
+  display: flex;
+  gap: 4px;
 }
-a.active { border-color: var(--amber); color: var(--amber-bright); }
+
+a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+a.active {
+  border-color: var(--amber);
+  color: var(--amber-bright);
+}
 </style>
