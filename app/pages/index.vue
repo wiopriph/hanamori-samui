@@ -40,7 +40,6 @@ const jsonLd = computed(() => ({
   alternateName: `${site.name} — ${site.tagline}`,
   description: t('seo.description'),
   url: pageUrl.value,
-  inLanguage: locale.value,
   image: [ogImage, `${site.url}/images/hero.webp`, `${site.url}/images/sashimi-ice.webp`, `${site.url}/images/facade.webp`],
   logo: `${site.url}/icon-512.png`,
   servesCuisine: ['Japanese', 'Sushi'],
