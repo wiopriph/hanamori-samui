@@ -92,13 +92,15 @@ onBeforeUnmount(() => observer?.disconnect());
 
     <div class="wrap inner">
       <div class="heading">
-        <div class="eyebrow">
-          {{ t('menu.eyebrow') }}
-        </div>
+        <div
+          class="eyebrow"
+          v-text="t('menu.eyebrow')"
+        />
 
-        <h2 class="title">
-          {{ t('menu.title') }}
-        </h2>
+        <h2
+          class="title"
+          v-text="t('menu.title')"
+        />
       </div>
 
       <div class="signature">
@@ -114,9 +116,7 @@ onBeforeUnmount(() => observer?.disconnect());
             decoding="async"
           >
 
-          <figcaption>
-            {{ t(`signature.${s.key}`) }}
-          </figcaption>
+          <figcaption v-text="t(`signature.${s.key}`)" />
         </figure>
       </div>
 
@@ -132,7 +132,8 @@ onBeforeUnmount(() => observer?.disconnect());
           :data-tab="c.id"
           :class="{ active: active === c.id }"
           :aria-current="active === c.id ? 'true' : undefined"
-        >{{ tr(c.title) }}</a>
+          v-text="tr(c.title)"
+        />
       </nav>
 
       <div
@@ -146,7 +147,11 @@ onBeforeUnmount(() => observer?.disconnect());
           class="cat"
         >
           <h3>
-            {{ tr(c.title) }} <span v-if="c.note">{{ tr(c.note) }}</span>
+            {{ tr(c.title) }}
+            <span
+              v-if="c.note"
+              v-text="tr(c.note)"
+            />
           </h3>
 
           <ul>
@@ -155,13 +160,15 @@ onBeforeUnmount(() => observer?.disconnect());
               :key="i.name"
             >
               <div class="what">
-                <div class="name">
-                  {{ i.name }}
-                </div>
+                <div
+                  class="name"
+                  v-text="i.name"
+                />
 
-                <div class="desc">
-                  {{ tr(i.desc) }}
-                </div>
+                <div
+                  class="desc"
+                  v-text="tr(i.desc)"
+                />
               </div>
 
               <div
@@ -169,9 +176,10 @@ onBeforeUnmount(() => observer?.disconnect());
                 aria-hidden="true"
               />
 
-              <div class="price">
-                ฿ {{ i.price }}
-              </div>
+              <div
+                class="price"
+                v-text="`฿ ${i.price}`"
+              />
             </li>
           </ul>
         </div>

@@ -28,13 +28,9 @@ const { t } = useI18n({ useScope: 'local' });
       HANAMORI
     </div>
 
-    <div>
-      {{ t('footer.place') }}
-    </div>
+    <div v-text="t('footer.place')" />
 
-    <div>
-      © {{ new Date().getFullYear() }} Hanamori
-    </div>
+    <div v-text="`© ${new Date().getFullYear()} Hanamori`" />
   </footer>
 </template>
 

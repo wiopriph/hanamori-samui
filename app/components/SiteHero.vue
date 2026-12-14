@@ -96,22 +96,26 @@ useHead({
         <a
           href="#about"
           class="link"
-        >{{ t('nav.about') }}</a>
+          v-text="t('nav.about')"
+        />
 
         <a
           href="#menu"
           class="link"
-        >{{ t('nav.menu') }}</a>
+          v-text="t('nav.menu')"
+        />
 
         <a
           href="#gallery"
           class="link"
-        >{{ t('nav.gallery') }}</a>
+          v-text="t('nav.gallery')"
+        />
 
         <a
           href="#visit"
           class="link"
-        >{{ t('nav.visit') }}</a>
+          v-text="t('nav.visit')"
+        />
 
         <LangSwitcher />
       </div>
@@ -121,45 +125,46 @@ useHead({
       id="top"
       class="body"
     >
-      <div class="eyebrow">
-        {{ t('hero.eyebrow') }}
-      </div>
+      <div
+        class="eyebrow"
+        v-text="t('hero.eyebrow')"
+      />
 
       <h1>
         HANAMORI
       </h1>
 
-      <div class="tagline">
-        {{ site.tagline }}
-      </div>
+      <div
+        class="tagline"
+        v-text="site.tagline"
+      />
 
-      <p>
-        {{ t('hero.lead') }}
-      </p>
+      <p v-text="t('hero.lead')" />
 
-      <p>
-        {{ t('hero.hours') }}
-      </p>
+      <p v-text="t('hero.hours')" />
 
       <div class="actions">
         <a
           href="#menu"
           class="btn btn--primary"
-        >{{ t('cta.menu') }}</a>
+          v-text="t('cta.menu')"
+        />
 
         <a
           :href="site.whatsapp"
           class="btn"
           target="_blank"
           rel="noopener"
-        >{{ t('cta.book') }}</a>
+          v-text="t('cta.book')"
+        />
 
         <a
           :href="site.maps"
           class="btn btn--quiet"
           target="_blank"
           rel="noopener"
-        >{{ t('cta.directions') }}</a>
+          v-text="t('cta.directions')"
+        />
       </div>
     </div>
 

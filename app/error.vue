@@ -114,17 +114,17 @@ const petal = 'M0,0 C-30,-28 -64,-70 -54,-110 C-49,-130 -37,-146 -23,-153 L0,-12
       />
     </svg>
 
-    <p class="code">
-      {{ notFound ? '404' : error?.statusCode || 500 }}
-    </p>
+    <p
+      class="code"
+      v-text="notFound ? '404' : error?.statusCode || 500"
+    />
 
-    <h1>
-      {{ notFound ? t('title') : t('errorTitle') }}
-    </h1>
+    <h1 v-text="notFound ? t('title') : t('errorTitle')" />
 
-    <p class="lead">
-      {{ notFound ? t('lead') : t('errorLead') }}
-    </p>
+    <p
+      class="lead"
+      v-text="notFound ? t('lead') : t('errorLead')"
+    />
 
     <div class="glow" />
 
@@ -132,19 +132,22 @@ const petal = 'M0,0 C-30,-28 -64,-70 -54,-110 C-49,-130 -37,-146 -23,-153 L0,-12
       <a
         :href="home"
         class="btn btn--primary"
-      >{{ t('home') }}</a>
+        v-text="t('home')"
+      />
 
       <a
         :href="`${home}#menu`"
         class="btn"
-      >{{ t('menu') }}</a>
+        v-text="t('menu')"
+      />
 
       <a
         :href="site.whatsapp"
         class="btn btn--quiet"
         target="_blank"
         rel="noopener"
-      >{{ t('book') }}</a>
+        v-text="t('book')"
+      />
     </div>
   </main>
 </template>

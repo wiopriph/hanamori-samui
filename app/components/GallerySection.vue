@@ -67,13 +67,15 @@ const photos: { img: ImageName, key: string }[] = [
     class="wrap section gallery"
   >
     <div class="heading">
-      <div class="eyebrow">
-        {{ t('gallery.eyebrow') }}
-      </div>
+      <div
+        class="eyebrow"
+        v-text="t('gallery.eyebrow')"
+      />
 
-      <h2 class="title">
-        {{ t('gallery.title') }}
-      </h2>
+      <h2
+        class="title"
+        v-text="t('gallery.title')"
+      />
     </div>
 
     <div class="grid">

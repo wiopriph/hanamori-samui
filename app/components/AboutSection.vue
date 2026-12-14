@@ -41,17 +41,20 @@ const counter = photo('counter');
     class="wrap section about"
   >
     <div class="text">
-      <div class="eyebrow">
-        {{ t('about.eyebrow') }}
-      </div>
+      <div
+        class="eyebrow"
+        v-text="t('about.eyebrow')"
+      />
 
-      <h2 class="title">
-        {{ t('about.title') }}
-      </h2>
+      <h2
+        class="title"
+        v-text="t('about.title')"
+      />
 
-      <p class="lead">
-        {{ t('about.p1') }}
-      </p>
+      <p
+        class="lead"
+        v-text="t('about.p1')"
+      />
       <!-- TODO(Ben): second paragraph — the chef, where the fish comes from, what the house is proud of. Add as about.p2 in all locales. -->
     </div>
 

@@ -68,20 +68,20 @@ const { t } = useI18n({ useScope: 'local' });
     <div class="wrap inner">
       <div class="info">
         <div class="heading">
-          <div class="eyebrow">
-            {{ t('visit.eyebrow') }}
-          </div>
+          <div
+            class="eyebrow"
+            v-text="t('visit.eyebrow')"
+          />
 
-          <h2 class="title">
-            {{ t('visit.title') }}
-          </h2>
+          <h2
+            class="title"
+            v-text="t('visit.title')"
+          />
         </div>
 
         <dl>
           <div>
-            <dt>
-              {{ t('visit.address') }}
-            </dt>
+            <dt v-text="t('visit.address')" />
 
             <dd>
               {{ site.address.street }}<br>{{ site.address.city }}
@@ -89,9 +89,7 @@ const { t } = useI18n({ useScope: 'local' });
           </div>
 
           <div>
-            <dt>
-              {{ t('visit.hours') }}
-            </dt>
+            <dt v-text="t('visit.hours')" />
 
             <dd>
               {{ t('visit.everyDay') }}<br>{{ site.hours.opens }} – {{ site.hours.closes }}
@@ -99,19 +97,18 @@ const { t } = useI18n({ useScope: 'local' });
           </div>
 
           <div>
-            <dt>
-              {{ t('visit.phone') }}
-            </dt>
+            <dt v-text="t('visit.phone')" />
 
             <dd>
-              <a :href="`tel:${site.phoneIntl}`">{{ site.phoneDisplay }}</a>
+              <a
+                :href="`tel:${site.phoneIntl}`"
+                v-text="site.phoneDisplay"
+              />
             </dd>
           </div>
 
           <div>
-            <dt>
-              {{ t('visit.follow') }}
-            </dt>
+            <dt v-text="t('visit.follow')" />
 
             <dd class="social">
               <a
@@ -135,14 +132,16 @@ const { t } = useI18n({ useScope: 'local' });
             class="btn btn--primary"
             target="_blank"
             rel="noopener"
-          >{{ t('cta.book') }}</a>
+            v-text="t('cta.book')"
+          />
 
           <a
             :href="site.maps"
             class="btn"
             target="_blank"
             rel="noopener"
-          >{{ t('cta.maps') }}</a>
+            v-text="t('cta.maps')"
+          />
         </div>
       </div>
 
