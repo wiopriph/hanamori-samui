@@ -1,40 +1,10 @@
 <script setup lang="ts">
-import { photo } from '~/data/images'
+import { photo } from '~/data/images';
 
-const { t } = useI18n({ useScope: 'local' })
-const counter = photo('counter')
+
+const { t } = useI18n({ useScope: 'local' });
+const counter = photo('counter');
 </script>
-
-<template>
-  <section id="about" class="wrap section about">
-    <div class="text">
-      <div class="eyebrow">{{ t('about.eyebrow') }}</div>
-      <h2 class="title">{{ t('about.title') }}</h2>
-      <p class="lead">{{ t('about.p1') }}</p>
-      <!-- TODO(Ben): second paragraph — the chef, where the fish comes from, what the house is proud of. Add as about.p2 in all locales. -->
-    </div>
-    <div class="photo">
-      <img v-bind="counter" sizes="(max-width: 760px) 100vw, 520px" :alt="t('about.imgAlt')" loading="lazy" decoding="async">
-      <div class="glow" />
-    </div>
-  </section>
-</template>
-
-<style scoped>
-.about { display: flex; flex-wrap: wrap; align-items: center; gap: 64px; }
-.text { flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px; }
-.lead { font-size: 18px; }
-.photo { flex: 1 1 380px; }
-.photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-
-@media (max-width: 760px) {
-  .about { gap: 32px; }
-  .text { flex-basis: 100%; gap: 16px; }
-  .lead { font-size: 16px; }
-  .photo { flex-basis: 100%; }
-  .photo img { aspect-ratio: 1 / 1; object-position: center 35%; }
-}
-</style>
 
 <i18n lang="json">
 {
@@ -64,3 +34,53 @@ const counter = photo('counter')
   }
 }
 </i18n>
+
+<template>
+  <section
+    id="about"
+    class="wrap section about"
+  >
+    <div class="text">
+      <div class="eyebrow">
+        {{ t('about.eyebrow') }}
+      </div>
+
+      <h2 class="title">
+        {{ t('about.title') }}
+      </h2>
+
+      <p class="lead">
+        {{ t('about.p1') }}
+      </p>
+      <!-- TODO(Ben): second paragraph — the chef, where the fish comes from, what the house is proud of. Add as about.p2 in all locales. -->
+    </div>
+
+    <div class="photo">
+      <img
+        v-bind="counter"
+        sizes="(max-width: 760px) 100vw, 520px"
+        :alt="t('about.imgAlt')"
+        loading="lazy"
+        decoding="async"
+      >
+
+      <div class="glow" />
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.about { display: flex; flex-wrap: wrap; align-items: center; gap: 64px; }
+.text { flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px; }
+.lead { font-size: 18px; }
+.photo { flex: 1 1 380px; }
+.photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+
+@media (max-width: 760px) {
+  .about { gap: 32px; }
+  .text { flex-basis: 100%; gap: 16px; }
+  .lead { font-size: 16px; }
+  .photo { flex-basis: 100%; }
+  .photo img { aspect-ratio: 1 / 1; object-position: center 35%; }
+}
+</style>

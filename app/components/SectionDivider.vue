@@ -1,7 +1,12 @@
 <template>
-  <div class="divider" aria-hidden="true">
+  <div
+    class="divider"
+    aria-hidden="true"
+  >
     <span class="line" />
+
     <SakuraMark class="mark" />
+
     <span class="line" />
   </div>
 </template>

@@ -7,12 +7,18 @@
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "@nuxtjs/i18n": "10.8.0",
     "nuxt": "4.7.1",
     "vue": "3.5.0",
     "vue-router": "4.5.0"
+  },
+  "devDependencies": {
+    "@wiopriph/eslint-config": "github:wiopriph/nuxt4-eslint-config",
+    "eslint": "9.39.1"
   }
 }

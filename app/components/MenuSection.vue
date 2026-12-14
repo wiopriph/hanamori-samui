@@ -1,60 +1,130 @@
 <script setup lang="ts">
-import menu from '~/data/menu.json'
-import { photo, type ImageName } from '~/data/images'
+import menu from '~/data/menu.json';
+import { photo, type ImageName } from '~/data/images';
 
-type L = Record<string, string>
-const { t, locale } = useI18n({ useScope: 'local' })
-const tr = (v: L | null) => (v ? v[locale.value] ?? v.en : '')
+
+type L = Record<string, string>;
+
+const { t, locale } = useI18n({ useScope: 'local' });
+const tr = (v: L | null) => (v ? v[locale.value] ?? v.en : '');
 
 const signature: { img: ImageName, key: string }[] = [
   { img: 'sashimi-ice', key: 'sashimi' },
   { img: 'steak', key: 'steak' },
   { img: 'grilled-salmon', key: 'salmon' },
-]
+];
 
 // Sticky category tabs: highlight the category in view and keep its tab visible.
-const active = ref(menu.categories[0]!.id)
-const tabs = ref<HTMLElement | null>(null)
-const cats = ref<HTMLElement | null>(null)
-let observer: IntersectionObserver | undefined
+const active = ref(menu.categories[0]!.id);
+const tabs = ref<HTMLElement | null>(null);
+const cats = ref<HTMLElement | null>(null);
+
+let observer: IntersectionObserver | undefined;
 
 watch(active, (id) => {
-  const bar = tabs.value
-  const tab = bar?.querySelector<HTMLElement>(`[data-tab="${id}"]`)
-  if (!bar || !tab || bar.scrollWidth <= bar.clientWidth) return
-  bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' })
-})
+  const bar = tabs.value;
+  const tab = bar?.querySelector<HTMLElement>(`[data-tab="${id}"]`);
+
+  if (!bar || !tab || bar.scrollWidth <= bar.clientWidth) return;
+
+  bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+});
 
 onMounted(() => {
   observer = new IntersectionObserver(
     (entries) => {
-      for (const e of entries) if (e.isIntersecting) active.value = e.target.id
+      for (const e of entries) if (e.isIntersecting) active.value = e.target.id;
     },
     // A thin band just under the sticky tabs decides which category is "current".
     { rootMargin: '-90px 0px -70% 0px' },
-  )
-  cats.value?.querySelectorAll('.cat').forEach(el => observer!.observe(el))
-})
-onBeforeUnmount(() => observer?.disconnect())
+  );
+
+  cats.value?.querySelectorAll('.cat').forEach(el => observer!.observe(el));
+});
+
+onBeforeUnmount(() => observer?.disconnect());
 </script>
 
+<i18n lang="json">
+{
+  "en": {
+    "menu": {
+      "eyebrow": "Menu",
+      "title": "From the kitchen"
+    },
+    "signature": {
+      "sashimi": "Sashimi on ice",
+      "steak": "Grilled beef steak",
+      "salmon": "Grilled salmon"
+    }
+  },
+  "th": {
+    "menu": {
+      "eyebrow": "เมนู",
+      "title": "จากครัวของเรา"
+    },
+    "signature": {
+      "sashimi": "ซาชิมิบนน้ำแข็ง",
+      "steak": "สเต๊กเนื้อย่าง",
+      "salmon": "แซลมอนย่าง"
+    }
+  },
+  "ru": {
+    "menu": {
+      "eyebrow": "Меню",
+      "title": "Наша кухня"
+    },
+    "signature": {
+      "sashimi": "Сашими на льду",
+      "steak": "Стейк из говядины на гриле",
+      "salmon": "Лосось на гриле"
+    }
+  }
+}
+</i18n>
+
 <template>
-  <section id="menu" class="menu">
+  <section
+    id="menu"
+    class="menu"
+  >
     <SectionDivider />
+
     <div class="wrap inner">
       <div class="heading">
-        <div class="eyebrow">{{ t('menu.eyebrow') }}</div>
-        <h2 class="title">{{ t('menu.title') }}</h2>
+        <div class="eyebrow">
+          {{ t('menu.eyebrow') }}
+        </div>
+
+        <h2 class="title">
+          {{ t('menu.title') }}
+        </h2>
       </div>
 
       <div class="signature">
-        <figure v-for="s in signature" :key="s.key">
-          <img v-bind="photo(s.img)" sizes="(max-width: 760px) 78vw, 340px" :alt="t(`signature.${s.key}`)" loading="lazy" decoding="async">
-          <figcaption>{{ t(`signature.${s.key}`) }}</figcaption>
+        <figure
+          v-for="s in signature"
+          :key="s.key"
+        >
+          <img
+            v-bind="photo(s.img)"
+            sizes="(max-width: 760px) 78vw, 340px"
+            :alt="t(`signature.${s.key}`)"
+            loading="lazy"
+            decoding="async"
+          >
+
+          <figcaption>
+            {{ t(`signature.${s.key}`) }}
+          </figcaption>
         </figure>
       </div>
 
-      <nav ref="tabs" class="tabs" :aria-label="t('menu.eyebrow')">
+      <nav
+        ref="tabs"
+        class="tabs"
+        :aria-label="t('menu.eyebrow')"
+      >
         <a
           v-for="c in menu.categories"
           :key="c.id"
@@ -65,17 +135,43 @@ onBeforeUnmount(() => observer?.disconnect())
         >{{ tr(c.title) }}</a>
       </nav>
 
-      <div ref="cats" class="cats">
-        <div v-for="c in menu.categories" :id="c.id" :key="c.id" class="cat">
-          <h3>{{ tr(c.title) }} <span v-if="c.note">{{ tr(c.note) }}</span></h3>
+      <div
+        ref="cats"
+        class="cats"
+      >
+        <div
+          v-for="c in menu.categories"
+          :id="c.id"
+          :key="c.id"
+          class="cat"
+        >
+          <h3>
+            {{ tr(c.title) }} <span v-if="c.note">{{ tr(c.note) }}</span>
+          </h3>
+
           <ul>
-            <li v-for="i in c.items" :key="i.name">
+            <li
+              v-for="i in c.items"
+              :key="i.name"
+            >
               <div class="what">
-                <div class="name">{{ i.name }}</div>
-                <div class="desc">{{ tr(i.desc) }}</div>
+                <div class="name">
+                  {{ i.name }}
+                </div>
+
+                <div class="desc">
+                  {{ tr(i.desc) }}
+                </div>
               </div>
-              <div class="dots" aria-hidden="true" />
-              <div class="price">฿ {{ i.price }}</div>
+
+              <div
+                class="dots"
+                aria-hidden="true"
+              />
+
+              <div class="price">
+                ฿ {{ i.price }}
+              </div>
             </li>
           </ul>
         </div>
@@ -136,41 +232,3 @@ li { display: flex; align-items: baseline; gap: 12px; padding: 16px 0; border-bo
   .dots { display: none; }
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "menu": {
-      "eyebrow": "Menu",
-      "title": "From the kitchen"
-    },
-    "signature": {
-      "sashimi": "Sashimi on ice",
-      "steak": "Grilled beef steak",
-      "salmon": "Grilled salmon"
-    }
-  },
-  "th": {
-    "menu": {
-      "eyebrow": "เมนู",
-      "title": "จากครัวของเรา"
-    },
-    "signature": {
-      "sashimi": "ซาชิมิบนน้ำแข็ง",
-      "steak": "สเต๊กเนื้อย่าง",
-      "salmon": "แซลมอนย่าง"
-    }
-  },
-  "ru": {
-    "menu": {
-      "eyebrow": "Меню",
-      "title": "Наша кухня"
-    },
-    "signature": {
-      "sashimi": "Сашими на льду",
-      "steak": "Стейк из говядины на гриле",
-      "salmon": "Лосось на гриле"
-    }
-  }
-}
-</i18n>

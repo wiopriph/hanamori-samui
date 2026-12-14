@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { site } from '~/data/site'
-import menu from '~/data/menu.json'
+import { site } from '~/data/site';
+import menu from '~/data/menu.json';
 
-type L = Record<string, string>
-const { t, locale } = useI18n({ useScope: 'local' })
-const localePath = useLocalePath()
-const tr = (v: L | null) => (v ? v[locale.value] ?? v.en : '')
 
-const pageUrl = computed(() => site.url + localePath('/').replace(/\/$/, '') || site.url)
-const ogImage = `${site.url}/og.jpg`
+type L = Record<string, string>;
+
+const { t, locale } = useI18n({ useScope: 'local' });
+const localePath = useLocalePath();
+const tr = (v: L | null) => (v ? v[locale.value] ?? v.en : '');
+
+const pageUrl = computed(() => site.url + localePath('/').replace(/\/$/, '') || site.url);
+const ogImage = `${site.url}/og.jpg`;
 
 // Canonical, hreflang alternates, og:url and og:locale come from useLocaleHead() in app.vue.
 useSeoMeta({
@@ -27,7 +29,7 @@ useSeoMeta({
   twitterTitle: () => t('seo.title'),
   twitterDescription: () => t('seo.description'),
   twitterImage: ogImage,
-})
+});
 
 // schema.org: the restaurant with its full menu, in the page language.
 const jsonLd = computed(() => ({
@@ -78,26 +80,12 @@ const jsonLd = computed(() => ({
       })),
     })),
   },
-}))
+}));
 
 useHead({
   script: [{ type: 'application/ld+json', innerHTML: () => JSON.stringify(jsonLd.value) }],
-})
+});
 </script>
-
-<template>
-  <div>
-    <SiteHero />
-    <main>
-      <AboutSection />
-      <MenuSection />
-      <GallerySection />
-      <VisitSection />
-    </main>
-    <SiteFooter />
-    <MobileBar />
-  </div>
-</template>
 
 <i18n lang="json">
 {
@@ -124,3 +112,23 @@ useHead({
   }
 }
 </i18n>
+
+<template>
+  <div>
+    <SiteHero />
+
+    <main>
+      <AboutSection />
+
+      <MenuSection />
+
+      <GallerySection />
+
+      <VisitSection />
+    </main>
+
+    <SiteFooter />
+
+    <MobileBar />
+  </div>
+</template>

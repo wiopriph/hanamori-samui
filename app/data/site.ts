@@ -18,4 +18,4 @@ export const site = {
   hours: { opens: '12:00', closes: '23:00' },
   // Rough band for schema.org; menu items run ฿180–฿1200.
   priceRange: '฿฿',
-}
+};

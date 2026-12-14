@@ -1,6 +1,6 @@
 <script setup lang="ts">
-const { locale, locales } = useI18n()
-const switchLocalePath = useSwitchLocalePath()
+const { locale, locales } = useI18n();
+const switchLocalePath = useSwitchLocalePath();
 </script>
 
 <template>
@@ -12,7 +12,9 @@ const switchLocalePath = useSwitchLocalePath()
       :class="{ active: l.code === locale }"
       :aria-current="l.code === locale ? 'true' : undefined"
       :lang="l.code"
-    >{{ l.name }}</NuxtLink>
+    >
+      {{ l.name }}
+    </NuxtLink>
   </div>
 </template>
 

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { photo, type ImageName } from '~/data/images'
+import { photo, type ImageName } from '~/data/images';
 
-const { t } = useI18n({ useScope: 'local' })
+
+const { t } = useI18n({ useScope: 'local' });
 
 const photos: { img: ImageName, key: string }[] = [
   { img: 'shelves', key: 'shelves' },
@@ -10,31 +11,8 @@ const photos: { img: ImageName, key: string }[] = [
   { img: 'shishamo', key: 'shishamo' },
   { img: 'sashimi-platter', key: 'platter' },
   { img: 'hero', key: 'hero' },
-]
+];
 </script>
-
-<template>
-  <section id="gallery" class="wrap section gallery">
-    <div class="heading">
-      <div class="eyebrow">{{ t('gallery.eyebrow') }}</div>
-      <h2 class="title">{{ t('gallery.title') }}</h2>
-    </div>
-    <div class="grid">
-      <img v-for="p in photos" :key="p.key" v-bind="photo(p.img)" sizes="(max-width: 760px) 50vw, 345px" :alt="t(`gallery.alt.${p.key}`)" loading="lazy" decoding="async">
-    </div>
-  </section>
-</template>
-
-<style scoped>
-.gallery { display: flex; flex-direction: column; gap: 48px; }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.grid img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
-
-@media (max-width: 760px) {
-  .gallery { gap: 28px; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-}
-</style>
 
 <i18n lang="json">
 {
@@ -82,3 +60,43 @@ const photos: { img: ImageName, key: string }[] = [
   }
 }
 </i18n>
+
+<template>
+  <section
+    id="gallery"
+    class="wrap section gallery"
+  >
+    <div class="heading">
+      <div class="eyebrow">
+        {{ t('gallery.eyebrow') }}
+      </div>
+
+      <h2 class="title">
+        {{ t('gallery.title') }}
+      </h2>
+    </div>
+
+    <div class="grid">
+      <img
+        v-for="p in photos"
+        :key="p.key"
+        v-bind="photo(p.img)"
+        sizes="(max-width: 760px) 50vw, 345px"
+        :alt="t(`gallery.alt.${p.key}`)"
+        loading="lazy"
+        decoding="async"
+      >
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.gallery { display: flex; flex-direction: column; gap: 48px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+
+@media (max-width: 760px) {
+  .gallery { gap: 28px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+</style>

@@ -6,6 +6,7 @@ One-page site for **Hanamori — House of Japanese Flavors**, a Japanese restaur
 
 - Nuxt 4 (`app/` directory), static generation (`npm run generate` → `.output/public`).
 - `@nuxtjs/i18n`, strategy `prefix_except_default`: `/` = EN, `/th`, `/ru`. No browser-language redirect.
+- Lint: `eslint.config.js` re-exports `@wiopriph/eslint-config` (github:wiopriph/nuxt4-eslint-config). SFC block order is script, i18n, template, style. Run `npm run lint` before committing.
 - Plain scoped CSS + tokens in `app/assets/css/main.css`. No UI kit, no Tailwind — keep it that way unless asked.
 - Hosting: Cloudflare Workers static assets (`wrangler.jsonc`, deploy `npx wrangler deploy`), domain `https://hanamorisamui.com` (set once in `app/data/site.ts` → `site.url`; `nuxt.config.ts` reads it for `i18n.baseUrl`). Build `npm run generate`, output `.output/public`. Pages are emitted as `/ru.html`, `/th.html` (`autoSubfolderIndex: false`) so URLs have no trailing slash.
 
@@ -15,7 +16,7 @@ One-page site for **Hanamori — House of Japanese Flavors**, a Japanese restaur
 |---|---|
 | Contacts, hours, address, links | `app/data/site.ts` (single source of truth) |
 | Menu: categories, items, prices, per-locale descriptions | `app/data/menu.json` |
-| UI strings | `<i18n lang="json">` block at the bottom of each component/page (en, th, ru), read with `const { t } = useI18n({ useScope: 'local' })`. No global locale files; a string shared by two components is duplicated in both. |
+| UI strings | `<i18n lang="json">` block right after `<script>` in each component/page (en, th, ru), read with `const { t } = useI18n({ useScope: 'local' })`. No global locale files; a string shared by two components is duplicated in both. |
 | Design tokens and shared classes (`.btn`, `.glow`, `.eyebrow`, `.title`) | `app/assets/css/main.css` |
 | Sections | `app/components/*Section.vue`, `SiteHero.vue`, `SiteFooter.vue` |
 | 404 / error page | `app/error.vue` — language is taken from the URL prefix; served through the generated `404.html` (rendered client-side) |
@@ -85,6 +86,7 @@ Design reference (canvas mockup the code was built from): https://claude.ai/arti
 npm install
 npm run dev        # http://localhost:3000
 npm run generate   # static build to .output/public
+npm run lint       # ESLint (@wiopriph/eslint-config); lint:fix to autofix
 ```
 
 Default branch: `master`. Remote: https://github.com/wiopriph/hanamori-samui

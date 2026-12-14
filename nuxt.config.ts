@@ -1,4 +1,5 @@
-import { site } from './app/data/site'
+import { site } from './app/data/site';
+
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
@@ -43,4 +44,4 @@ export default defineNuxtConfig({
       { code: 'ru', language: 'ru-RU', name: 'RU' },
     ],
   },
-})
+});
